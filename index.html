@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lina — Wedding Design Proposal | April 14, 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --off-white: #FAF9F6;
+            --cream: #F5F5DC;
+            --beige-light: #E8E4D9;
+            --beige: #D4C5B5;
+            --beige-dark: #B8A99A;
+            --sage: #8A9A7B;
+            --sage-dark: #6B7A5F;
+            --forest: #4A5D23;
+            --charcoal: #3D3D3D;
+            --warm-gray: #7A756E;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--off-white);
+            color: var(--charcoal);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .serif { 
+            font-family: 'Cormorant Garamond', serif; 
+            font-weight: 300;
+        }
+        
+        /* Logo - Fixed */
+        .logo-fixed {
+            position: fixed;
+            top: 32px;
+            left: 32px;
+            z-index: 1000;
+            height: 45px;
+            width: auto;
+            filter: brightness(0.2);
+            opacity: 0.9;
+            transition: filter 0.3s ease;
+        }
+        
+        .logo-fixed.light {
+            filter: brightness(0) invert(1);
+        }
+        
+        @media (max-width: 768px) {
+            .logo-fixed { height: 38px; top: 20px; left: 20px; }
+        }
+
+        /* Navigation Dots */
+        .nav-dots {
+            position: fixed;
+            right: 32px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .nav-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        
+        .nav-dot.active {
+            background: var(--sage);
+            transform: scale(1.5);
+        }
+        
+        .nav-dot:hover {
+            background: var(--beige-dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(138,154,123,0.2) 0%, rgba(212,197,181,0.3) 100%),
+                        url('https://i.imgur.com/yKMDkIp.jpeg');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(250,249,246,0.5);
+            backdrop-filter: blur(1px);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+        }
+
+        .wedding-date {
+            color: var(--sage-dark);
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+
+        h1 {
+            font-size: clamp(56px, 14vw, 120px);
+            font-weight: 300;
+            line-height: 0.9;
+            margin-bottom: 24px;
+            color: var(--charcoal);
+            letter-spacing: -3px;
+        }
+
+        .bride-name {
+            font-size: clamp(32px, 6vw, 64px);
+            color: var(--forest);
+            font-style: italic;
+            display: block;
+            margin-bottom: 16px;
+            font-weight: 400;
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+            color: var(--warm-gray);
+            max-width: 500px;
+            margin: 0 auto;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .designer-credit {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            text-align: right;
+            z-index: 50;
+        }
+        
+        @media (max-width: 768px) {
+            .designer-credit { 
+                bottom: 24px; 
+                right: 24px;
+                left: 24px;
+                text-align: center;
+            }
+        }
+
+        .designer-credit p:first-child {
+            color: var(--sage-dark);
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .designer-credit p:last-child {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 24px;
+            color: var(--charcoal);
+            font-weight: 400;
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-label {
+            color: var(--sage-dark);
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+        
+        .section-label::before,
+        .section-label::after {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: var(--beige);
+            opacity: 0.6;
+        }
+
+        h2 {
+            font-size: clamp(32px, 5vw, 56px);
+            font-weight: 300;
+            color: var(--charcoal);
+            margin-bottom: 24px;
+            line-height: 1.1;
+        }
+
+        .concept-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(22px, 3vw, 32px);
+            font-weight: 300;
+            line-height: 1.7;
+            color: var(--warm-gray);
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-style: italic;
+        }
+
+        /* Color Palette - Natural Tones */
+        .colors {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .colors { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        .color-box {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+            border: 1px solid var(--beige-light);
+        }
+
+        .color-box:hover { 
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+        }
+
+        .color-swatch {
+            height: 160px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .color-swatch::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent 0%, rgba(0,0,0,0.03) 100%);
+        }
+
+        .color-info {
+            padding: 24px;
+            text-align: center;
+        }
+
+        .color-name {
+            font-size: 12px;
+            color: var(--warm-gray);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .color-hex {
+            font-family: 'SF Mono', Monaco, monospace;
+            font-size: 13px;
+            color: var(--charcoal);
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        /* Gallery - Asymmetric Layout */
+        .gallery {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        @media (min-width: 768px) {
+            .gallery { 
+                grid-template-columns: repeat(12, 1fr);
+                grid-auto-rows: 300px;
+            }
+        }
+
+        .image-card {
+            position: relative;
+            background: var(--beige-light);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        @media (min-width: 768px) {
+            .image-card:nth-child(1) { grid-column: span 7; grid-row: span 2; }
+            .image-card:nth-child(2) { grid-column: span 5; }
+            .image-card:nth-child(3) { grid-column: span 5; }
+            .image-card:nth-child(4) { grid-column: span 4; grid-row: span 2; }
+            .image-card:nth-child(5) { grid-column: span 4; }
+            .image-card:nth-child(6) { grid-column: span 4; }
+            .image-card:nth-child(7) { grid-column: span 6; }
+            .image-card:nth-child(8) { grid-column: span 6; }
+            .image-card:nth-child(9) { grid-column: span 5; grid-row: span 2; }
+            .image-card:nth-child(10) { grid-column: span 7; }
+            .image-card:nth-child(11) { grid-column: span 7; }
+            .image-card:nth-child(12) { grid-column: span 12; height: 500px; }
+        }
+
+        .image-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 48px rgba(0,0,0,0.12);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .image-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 40px;
+            background: linear-gradient(to top, rgba(61,61,61,0.9) 0%, transparent 100%);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.5s ease;
+        }
+
+        .image-card:hover .image-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .image-label {
+            color: var(--cream);
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .image-title {
+            font-family: 'Cormorant Garamond', serif;
+            color: white;
+            font-size: 28px;
+            line-height: 1.2;
+            font-weight: 300;
+        }
+
+        /* Details Section */
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 48px;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+        
+        @media (min-width: 768px) {
+            .details-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .detail-image {
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+            height: 600px;
+        }
+        
+        .detail-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .detail-content {
+            padding: 40px;
+        }
+        
+        .detail-item {
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid var(--beige-light);
+        }
+        
+        .detail-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .detail-label {
+            color: var(--sage-dark);
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .detail-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            color: var(--charcoal);
+            margin-bottom: 16px;
+            font-weight: 400;
+        }
+
+        .detail-text {
+            color: var(--warm-gray);
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        /* Save the Date Badge */
+        .save-date {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            background: white;
+            padding: 20px 28px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            z-index: 100;
+            text-align: center;
+            border: 1px solid var(--beige-light);
+        }
+        
+        .save-date-label {
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--warm-gray);
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+        
+        .save-date-date {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            color: var(--forest);
+            font-weight: 600;
+        }
+        
+        @media (max-width: 768px) {
+            .save-date {
+                bottom: 20px;
+                right: 20px;
+                left: 20px;
+                position: relative;
+                margin-top: 40px;
+            }
+            .nav-dots { display: none; }
+        }
+
+        /* Footer */
+        footer {
+            padding: 100px 24px;
+            background: var(--charcoal);
+            text-align: center;
+            position: relative;
+            color: white;
+        }
+
+        .footer-logo {
+            height: 50px;
+            width: auto;
+            filter: brightness(0) invert(1);
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+
+        .footer-bride {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(40px, 8vw, 72px);
+            margin-bottom: 8px;
+            font-weight: 300;
+            font-style: italic;
+        }
+        
+        .footer-date {
+            color: var(--sage);
+            font-size: 14px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        .footer-designer p:first-child {
+            color: var(--beige);
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .footer-designer p:last-child {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .footer-role {
+            color: rgba(255,255,255,0.5);
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+
+        .copyright {
+            color: rgba(255,255,255,0.3);
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--sage);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fixed Logo -->
+    <img src="https://i.imgur.com/uJqy10F.jpeg" alt="Logo" class="logo-fixed" id="mainLogo">
+
+    <!-- Navigation Dots -->
+    <div class="nav-dots">
+        <div class="nav-dot active" onclick="scrollToSection(0)"></div>
+        <div class="nav-dot" onclick="scrollToSection(1)"></div>
+        <div class="nav-dot" onclick="scrollToSection(2)"></div>
+        <div class="nav-dot" onclick="scrollToSection(3)"></div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="section-0" style="padding: 0; max-width: 100%;">
+        <div class="hero-content">
+            <p class="wedding-date fade-in">April 14, 2026</p>
+            
+            <h1 class="fade-in" style="transition-delay: 0.2s;">
+                <span class="bride-name serif">Lina</span>
+            </h1>
+            
+            <p class="hero-subtitle fade-in" style="transition-delay: 0.4s;">
+                A celebration of grace, natural beauty, and timeless elegance. An intimate garden affair in soft tones of sage and sand.
+            </p>
+        </div>
+        
+        <div class="designer-credit fade-in" style="transition-delay: 0.6s;">
+            <p>Designed by</p>
+            <p>Mohamed Tunis</p>
+        </div>
+    </section>
+
+    <!-- CONCEPT -->
+    <section id="section-1">
+        <div class="section-header">
+            <p class="section-label fade-in">Design Concept</p>
+            <h2 class="fade-in serif">Natural Elegance</h2>
+            <p class="concept-text fade-in">
+                Organic sophistication meets serene beauty. A palette of soft greens and warm beiges creates an atmosphere of understated luxury, where every moment feels like a gentle breath of spring.
+            </p>
+        </div>
+    </section>
+
+    <!-- COLOR PALETTE -->
+    <section id="section-2" style="background: linear-gradient(to bottom, transparent, rgba(138,154,123,0.08));">
+        <div class="section-header">
+            <p class="section-label fade-in">Color Palette</p>
+            <h2 class="fade-in serif">Earth & Sage</h2>
+        </div>
+        
+        <div class="colors">
+            <div class="color-box fade-in" onclick="copyColor('#FAF9F6')">
+                <div class="color-swatch" style="background: #FAF9F6; border: 1px solid rgba(0,0,0,0.05);"></div>
+                <div class="color-info">
+                    <p class="color-name">Off White</p>
+                    <p class="color-hex">#FAF9F6</p>
+                </div>
+            </div>
+            
+            <div class="color-box fade-in" onclick="copyColor('#F5F5DC')" style="transition-delay: 0.1s;">
+                <div class="color-swatch" style="background: #F5F5DC;"></div>
+                <div class="color-info">
+                    <p class="color-name">Cream</p>
+                    <p class="color-hex">#F5F5DC</p>
+                </div>
+            </div>
+            
+            <div class="color-box fade-in" onclick="copyColor('#D4C5B5')" style="transition-delay: 0.2s;">
+                <div class="color-swatch" style="background: #D4C5B5;"></div>
+                <div class="color-info">
+                    <p class="color-name">Warm Beige</p>
+                    <p class="color-hex">#D4C5B5</p>
+                </div>
+            </div>
+            
+            <div class="color-box fade-in" onclick="copyColor('#8A9A7B')" style="transition-delay: 0.3s;">
+                <div class="color-swatch" style="background: #8A9A7B;"></div>
+                <div class="color-info">
+                    <p class="color-name">Sage Green</p>
+                    <p class="color-hex">#8A9A7B</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="section-3">
+        <div class="section-header">
+            <p class="section-label fade-in">Visual Journey</p>
+            <h2 class="fade-in serif">The Celebration</h2>
+        </div>
+        
+        <div class="gallery">
+            <!-- Image 1: Featured -->
+            <div class="image-card fade-in">
+                <img src="https://i.imgur.com/yKMDkIp.jpeg" alt="The Ceremony" loading="lazy">
+                <div class="image-overlay">
+                    <p class="image-label">The Ceremony</p>
+                    <p class="image-title">Sacred Beginnings</p>
+                </div>
+            </div>
+            
+            <!-- Image 2 -->
+            <div class="image-card fade-in" style="transition-delay: 0.1s;">
+                <img src="https://i.imgur.com/lxOq8PP.jpeg" alt="Floral Details" loading="lazy">
+                <div class="image-overlay">
+                    <p class="image-title">Botanical Grace</p>
+                </div>
+            </div>
+            
+            <!-- Image 3 -->
+            <div class="image-card fade-in" style="transition-delay: 0.2s;">
+                <img src="https://i.imgur.com/VZ9eUhR.jpeg" alt="Table Setting" loading="lazy">
+                <div class="image-overlay">
+                    <p class="image-title">Intimate Gathering</p>
+                </div>
+            </div>
+            
+            <!-- Image 4 -->
+            <div class="image-card fade-in" style="transition-delay: 0.1s;">
+                <img src="https://i.imgur.com/0K7IiTO.jpeg" alt="Venue" loading="lazy">
+                <div class="image-overlay">
+                    <p class="image-label">The Space</p>
+                    <p class="image-title">Garden Sanctuary</p>
+                </div>
+            </div>
+            
+            <!-- Image 5 -->
+            <div class="image-card fade-in" style="transition-delay: 0.2s;">
+                <img src="https://i.imgur.com/E7fx2LB.jpeg" alt="Decor" loading="lazy">
+                <div class="image-overlay">
+                    <p class="image-title">Curated Details</p>
+                </div>
+            </div>
+            
+            <!-- Image 6 -->
+            <div class="image-card fade-in" style="transition-delay: 0.3s;">
+                <img src="https://i.imgur.com/XBPdqWm.jpeg" alt="Lighting" loading="lazy">
+                <div class="image-overlay">
+                    <p class="image-title">Soft Light</p>
+                </div>
+            </div>
+            
+            <!-- Image 7 -->
+            <div class="image-card fade-in" style="transition-delay: 0.1s;">
+                <img src="https://i.imgur.com/AVRLHTL.jpeg" alt="Reception" loading="lazy">
+                <div class="image-overlay">
+                    <p class="image-title">Evening Elegance</p>
+                </div>
+            </div>
+            
+            <!-- Image 8 -->
+            <div class="image-card fade-in" style="transition-delay: 0.2s;">
+                <img src="https://i.imgur.com/2tVdU4l.jpeg" alt="Cake" loading="lazy">
+                <div class="image-overlay">
+                    <p class="image-title">Sweet Moments</p>
+                </div>
+            </div>
+            
+            <!-- Image 9 -->
+            <div class="image-card fade-in" style="transition-delay: 0.1s;">
+                <img src="https://i.imgur.com/v1Qnl7h.jpeg" alt="Flowers" loading="lazy">
+                <div class="image-overlay">
+                    <p class="image-label">Details</p>
+                    <p class="image-title">Natural Beauty</p>
+                </div>
+            </div>
+            
+            <!-- Image 10 -->
+            <div class="image-card fade-in" style="transition-delay: 0.2s;">
+                <img src="https://i.imgur.com/TuwDAhU.jpeg" alt="Ambiance" loading="lazy">
+                <div class="image-overlay">
+                    <p class="image-title">Golden Hour</p>
+                </div>
+            </div>
+            
+            <!-- Image 11 -->
+            <div class="image-card fade-in" style="transition-delay: 0.3s;">
+                <img src="https://i.imgur.com/6337zM.jpeg" alt="Moments" loading="lazy">
+                <div class="image-overlay">
+                    <p class="image-title">Pure Joy</p>
+                </div>
+            </div>
+            
+            <!-- Image 12: Full width finale -->
+            <div class="image-card fade-in" style="transition-delay: 0.2s;">
+                <img src="https://i.imgur.com/t3updLC.jpeg" alt="The Vision" loading="lazy">
+                <div class="image-overlay">
+                    <p class="image-label">The Complete Vision</p>
+                    <p class="image-title" style="font-size: 36px;">Lina's Garden Dream</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DETAILS SECTION -->
+    <section id="section-4" style="background: linear-gradient(to bottom, rgba(138,154,123,0.05), transparent);">
+        <div class="details-grid">
+            <div class="detail-image fade-in">
+                <img src="https://i.imgur.com/yKMDkIp.jpeg" alt="Wedding Details">
+            </div>
+            <div class="detail-content">
+                <div class="detail-item fade-in">
+                    <p class="detail-label">When</p>
+                    <h3 class="detail-title serif">April 14, 2026</h3>
+                    <p class="detail-text">A spring celebration in the heart of April, when nature awakens and gardens bloom with promise and beauty.</p>
+                </div>
+                
+                <div class="detail-item fade-in" style="transition-delay: 0.1s;">
+                    <p class="detail-label">Style</p>
+                    <h3 class="detail-title serif">Organic Modern</h3>
+                    <p class="detail-text">Clean lines softened by natural elements. A harmonious blend of contemporary design and garden romance.</p>
+                </div>
+                
+                <div class="detail-item fade-in" style="transition-delay: 0.2s;">
+                    <p class="detail-label">Palette</p>
+                    <h3 class="detail-title serif">Sage & Sand</h3>
+                    <p class="detail-text">Muted greens meet warm beiges and creamy whites, creating a serene atmosphere of natural luxury.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Save the Date -->
+    <div class="save-date">
+        <div class="save-date-label">Save the Date</div>
+        <div class="save-date-date">04.14.2026</div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <img src="https://i.imgur.com/uJqy10F.jpeg" alt="Logo" class="footer-logo">
+        
+        <p class="footer-bride serif">Lina</p>
+        <p class="footer-date">April 14, 2026</p>
+        
+        <div class="footer-designer">
+            <p>Designed by</p>
+            <p>Mohamed Tunis</p>
+        </div>
+        
+        <p class="footer-role">Wedding Design & Styling</p>
+        
+        <p class="copyright">Natural Elegance — Wedding Design Proposal</p>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">Color copied to clipboard</div>
+
+    <!-- Scripts -->
+    <script>
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Copy color function
+        function copyColor(hex) {
+            navigator.clipboard.writeText(hex).then(() => {
+                const toast = document.getElementById('toast');
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 2500);
+            });
+        }
+
+        // Navigation dots
+        const sections = document.querySelectorAll('section');
+        const dots = document.querySelectorAll('.nav-dot');
+        
+        function scrollToSection(index) {
+            sections[index].scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Update active dot on scroll
+        window.addEventListener('scroll', () => {
+            let current = 0;
+            sections.forEach((section, index) => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 500) {
+                    current = index;
+                }
+            });
+            
+            dots.forEach((dot, index) => {
+                if (index === current) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+            
+            // Logo color change based on background
+            const logo = document.getElementById('mainLogo');
+            if (current === 0) {
+                logo.classList.add('light');
+            } else {
+                logo.classList.remove('light');
+            }
+        });
+    </script>
+
+</body>
+</html>
